@@ -12,10 +12,10 @@
             <div>
                 <p class="text-xs font-semibold uppercase tracking-[0.25em] text-silver-400">Trust Asset CMS</p>
                 <h2 class="mt-2 font-display text-2xl font-semibold sm:text-3xl">Manage your website from one place</h2>
-                <p class="mt-2 max-w-xl text-sm text-white/70">Update properties, leadership profiles, news, gallery images and site settings — all changes reflect instantly on the public site.</p>
+                <p class="mt-2 max-w-xl text-sm text-white/70">Update projects, leadership profiles, news, gallery images and site settings — all changes reflect instantly on the public site.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-                <a href="{{ route('admin.properties.create') }}" class="btn-accent">Add Property</a>
+                <a href="{{ route('admin.properties.create') }}" class="btn-accent">Add Project</a>
                 <a href="{{ route('admin.news.create') }}" class="btn-ghost-light">New Post</a>
             </div>
         </div>
@@ -69,21 +69,21 @@
 
         <div class="overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-gray-100">
             <div class="flex items-center justify-between border-b border-gray-100 px-5 py-4">
-                <h2 class="font-display text-lg font-semibold text-brand-950">Recent Properties</h2>
+                <h2 class="font-display text-lg font-semibold text-brand-950">Recent Projects</h2>
                 <a href="{{ route('admin.properties.index') }}" class="text-xs font-semibold text-brand-700 hover:text-accent-600">View all</a>
             </div>
             <div class="divide-y divide-gray-100">
                 @forelse ($recentProperties as $property)
                     <div class="flex items-center gap-3 px-5 py-3">
-                        <img src="{{ media_url($property->image, 'images/property-1.svg') }}" alt="{{ $property->title }}" class="h-12 w-16 rounded-lg object-cover">
+                        <img src="{{ media_url($property->image, 'images/real/dream-garden-day.jpg') }}" alt="{{ $property->title }}" class="h-12 w-16 rounded-lg object-cover">
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-semibold text-gray-800">{{ $property->title }}</p>
-                            <p class="text-xs text-gray-400">{{ $property->category }} &middot; {{ $property->location }}</p>
+                            <p class="text-xs text-gray-400">{{ $property->categories->pluck('name')->join(', ') ?: 'Uncategorised' }} &middot; {{ $property->location }}</p>
                         </div>
                         <a href="{{ route('admin.properties.edit', $property) }}" class="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-600 hover:border-brand-300 hover:text-brand-800">Edit</a>
                     </div>
                 @empty
-                    <p class="px-5 py-10 text-center text-sm text-gray-400">No properties yet.</p>
+                    <p class="px-5 py-10 text-center text-sm text-gray-400">No projects yet.</p>
                 @endforelse
             </div>
         </div>

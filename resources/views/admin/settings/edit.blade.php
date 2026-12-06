@@ -11,6 +11,7 @@
                 'site_name' => ['label' => 'Site Name', 'type' => 'text'],
                 'tagline' => ['label' => 'Tagline', 'type' => 'text'],
                 'chairman_name' => ['label' => 'Chairman Name', 'type' => 'text'],
+                'established' => ['label' => 'Established Year', 'type' => 'text'],
             ],
             'Contact Information' => [
                 'phone' => ['label' => 'Primary Phone', 'type' => 'text'],
@@ -30,6 +31,8 @@
             ],
             'About & Map' => [
                 'about_intro' => ['label' => 'About Intro', 'type' => 'textarea'],
+                'about_text' => ['label' => 'About Trust Asset (full text)', 'type' => 'textarea'],
+                'preface' => ['label' => 'Preface', 'type' => 'textarea'],
                 'vision' => ['label' => 'Vision', 'type' => 'textarea'],
                 'mission' => ['label' => 'Mission', 'type' => 'textarea'],
                 'map_embed' => ['label' => 'Google Maps Embed URL', 'type' => 'textarea'],

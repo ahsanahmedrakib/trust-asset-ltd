@@ -16,7 +16,8 @@
     @php
         $nav = [
             ['route' => 'admin.dashboard', 'match' => 'admin.dashboard', 'label' => 'Dashboard', 'icon' => 'grid'],
-            ['route' => 'admin.properties.index', 'match' => 'admin.properties.*', 'label' => 'Properties', 'icon' => 'building'],
+            ['route' => 'admin.categories.index', 'match' => 'admin.categories.*', 'label' => 'Categories', 'icon' => 'tag'],
+            ['route' => 'admin.properties.index', 'match' => 'admin.properties.*', 'label' => 'Projects', 'icon' => 'building'],
             ['route' => 'admin.team.index', 'match' => 'admin.team.*', 'label' => 'Team Members', 'icon' => 'users'],
             ['route' => 'admin.news.index', 'match' => 'admin.news.*', 'label' => 'News', 'icon' => 'news'],
             ['route' => 'admin.testimonials.index', 'match' => 'admin.testimonials.*', 'label' => 'Testimonials', 'icon' => 'star'],
@@ -32,9 +33,11 @@
         <div data-admin-overlay class="fixed inset-0 z-30 hidden bg-brand-950/50 lg:hidden"></div>
 
         {{-- Sidebar --}}
-        <aside data-admin-sidebar class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-brand-950 text-white transition-transform duration-300 lg:sticky lg:top-0 lg:bottom-auto lg:h-screen lg:shrink-0 lg:translate-x-0">
+        <aside data-admin-sidebar class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-brand-800 text-white transition-transform duration-300 lg:sticky lg:top-0 lg:bottom-auto lg:h-screen lg:shrink-0 lg:translate-x-0">
             <div class="flex h-20 items-center border-b border-white/10 px-5">
-                <x-logo light />
+                <div class="inline-block rounded-lg bg-white p-1.5">
+                    <x-logo />
+                </div>
             </div>
 
             <nav class="min-h-0 flex-1 space-y-1 overflow-y-auto p-3">
@@ -42,7 +45,7 @@
                 @foreach ($nav as $item)
                     @php $active = request()->routeIs($item['match']); @endphp
                     <a href="{{ route($item['route']) }}"
-                        class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ $active ? 'bg-brand-800 text-white shadow-soft' : 'text-white/65 hover:bg-white/5 hover:text-white' }}">
+                        class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ $active ? 'bg-brand-600 text-white shadow-soft' : 'text-white/65 hover:bg-white/5 hover:text-white' }}">
                         <span class="grid h-5 w-5 place-items-center">
                             @switch($item['icon'])
                                 @case('grid')
@@ -50,6 +53,9 @@
                                     @break
                                 @case('building')
                                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21"/></svg>
+                                    @break
+                                @case('tag')
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/></svg>
                                     @break
                                 @case('users')
                                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>

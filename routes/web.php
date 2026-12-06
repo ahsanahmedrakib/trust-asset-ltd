@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\Admin\ActivityController as AdminActivityController;
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
 use App\Http\Controllers\Admin\MessageController as AdminMessageController;
@@ -47,6 +48,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/', AdminDashboardController::class)->name('dashboard');
 
     Route::resource('properties', AdminPropertyController::class)->except('show');
+    Route::resource('categories', AdminCategoryController::class)->except('show');
     Route::resource('team', AdminTeamMemberController::class)->parameters(['team' => 'member'])->except('show');
     Route::resource('news', AdminNewsController::class)->except('show');
     Route::resource('testimonials', AdminTestimonialController::class)->except('show');

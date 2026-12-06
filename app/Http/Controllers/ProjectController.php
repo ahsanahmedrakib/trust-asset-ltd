@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Property;
 use Illuminate\Http\Request;
 
@@ -9,10 +10,16 @@ class ProjectController extends Controller
 {
     public function index(Request $request)
     {
-        $categories = Property::published()->distinct()->orderBy('category')->pluck('category');
+        $categories = Category::withCount(['properties' => fn ($query) => $query->published()])
+            ->orderBy('sort_order')
+            ->get();
 
         $properties = Property::published()
-            ->when($request->filled('category'), fn ($query) => $query->where('category', $request->string('category')))
+            ->with('categories')
+            ->when($request->filled('category'), fn ($query) => $query->whereHas(
+                'categories',
+                fn ($q) => $q->where('slug', $request->string('category'))
+            ))
             ->when($request->filled('q'), function ($query) use ($request) {
                 $term = '%'.$request->string('q').'%';
                 $query->where(fn ($q) => $q->where('title', 'like', $term)->orWhere('location', 'like', $term));
@@ -29,8 +36,8 @@ class ProjectController extends Controller
         abort_unless($project->is_published, 404);
 
         return view('projects.show', [
-            'property' => $project,
-            'related' => Property::published()->whereKeyNot($project->getKey())->orderBy('sort_order')->take(3)->get(),
+            'property' => $project->load('categories'),
+            'related' => Property::published()->with('categories')->whereKeyNot($project->getKey())->orderBy('sort_order')->take(3)->get(),
         ]);
     }
 }

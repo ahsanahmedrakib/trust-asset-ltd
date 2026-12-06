@@ -11,16 +11,17 @@ class HomeController extends Controller
 {
     public function __invoke()
     {
-        $featured = Property::published()->featured()->orderBy('sort_order')->take(3)->get();
+        $featured = Property::published()->featured()->with('categories')->orderBy('sort_order')->take(3)->get();
 
         $latest = Property::published()
             ->where('is_featured', false)
+            ->with('categories')
             ->orderBy('sort_order')
             ->take(2)
             ->get();
 
         if ($latest->count() < 2) {
-            $latest = Property::published()->orderBy('sort_order')->take(2)->get();
+            $latest = Property::published()->with('categories')->orderBy('sort_order')->take(2)->get();
         }
 
         return view('home', [

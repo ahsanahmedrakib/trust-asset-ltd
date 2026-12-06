@@ -8,7 +8,7 @@
         :subtitle="$member->name"
         crumb="Management" />
 
-    <section class="bg-white py-16 sm:py-20 lg:py-24">
+    <section class="bg-brand-50 py-16 sm:py-20 lg:py-24">
         <div class="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div data-reveal="left">
                 <div class="sticky top-32">
@@ -20,18 +20,18 @@
                         <p class="mt-1 font-display text-xl font-semibold text-brand-950">{{ $member->designation }}</p>
                         @if ($member->email)
                             <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-brand-700">Email</p>
-                            <a href="mailto:{{ $member->email }}" class="mt-1 block text-sm text-brand-800 hover:text-accent-600">{{ $member->email }}</a>
+                            <a href="mailto:{{ $member->email }}" class="mt-1 block text-sm text-brand-800 hover:text-brand-600">{{ $member->email }}</a>
                         @endif
                         @if ($member->phone)
                             <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-brand-700">Phone</p>
-                            <a href="tel:{{ preg_replace('/\s+/', '', $member->phone) }}" class="mt-1 block text-sm text-brand-800 hover:text-accent-600">{{ $member->phone }}</a>
+                            <a href="tel:{{ preg_replace('/\s+/', '', $member->phone) }}" class="mt-1 block text-sm text-brand-800 hover:text-brand-600">{{ $member->phone }}</a>
                         @endif
                     </div>
                 </div>
             </div>
 
             <div data-reveal="right">
-                <p class="section-eyebrow"><span class="h-px w-8 bg-accent-500"></span> {{ $member->designation }}</p>
+                <p class="section-eyebrow"><span class="h-px w-8 bg-brand-400"></span> {{ $member->designation }}</p>
                 <h1 class="mt-3 font-display text-3xl font-semibold leading-tight text-brand-950 sm:text-4xl">{{ $member->name }}</h1>
                 <div class="mt-6 space-y-5 leading-relaxed text-gray-600">
                     @foreach (preg_split('/\R{2,}/', (string) $member->bio) as $paragraph)
@@ -57,8 +57,8 @@
                                 <a href="{{ route('management.show', $other) }}" class="group flex items-center gap-4 rounded-lg bg-white p-3 ring-1 ring-gray-100 transition hover:ring-brand-200">
                                     <img src="{{ media_url($other->photo, 'images/team/abdul-faiz-chairman.jpeg') }}" alt="{{ $other->name }}" class="h-16 w-16 rounded-lg object-cover object-top">
                                     <span>
-                                        <span class="block text-xs uppercase tracking-wider text-accent-600">{{ $other->designation }}</span>
-                                        <span class="mt-0.5 block text-sm font-semibold leading-snug text-brand-950 transition group-hover:text-accent-600">{{ $other->name }}</span>
+                                        <span class="block text-xs uppercase tracking-wider text-brand-600">{{ $other->designation }}</span>
+                                        <span class="mt-0.5 block text-sm font-semibold leading-snug text-brand-950 transition group-hover:text-brand-600">{{ $other->name }}</span>
                                     </span>
                                 </a>
                             @endforeach

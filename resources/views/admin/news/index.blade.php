@@ -26,7 +26,7 @@
                         <tr class="transition hover:bg-gray-50">
                             <td class="px-5 py-3">
                                 <div class="flex items-center gap-3">
-                                    <img src="{{ media_url($item->image, 'images/news-1.svg') }}" alt="" class="h-11 w-16 rounded-lg object-cover">
+                                    <img src="{{ media_url($item->image, 'images/real/handover-01.jpg') }}" alt="" class="h-11 w-16 rounded-lg object-cover">
                                     <div>
                                         <p class="max-w-[320px] truncate font-semibold text-gray-800">{{ $item->title }}</p>
                                         <p class="max-w-[320px] truncate text-xs text-gray-400">{{ $item->excerpt }}</p>

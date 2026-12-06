@@ -17,7 +17,7 @@ class DashboardController extends Controller
     {
         return view('admin.dashboard', [
             'stats' => [
-                ['label' => 'Properties', 'value' => Property::count(), 'icon' => 'building', 'route' => 'admin.properties.index'],
+                ['label' => 'Projects', 'value' => Property::count(), 'icon' => 'building', 'route' => 'admin.properties.index'],
                 ['label' => 'Team Members', 'value' => TeamMember::count(), 'icon' => 'users', 'route' => 'admin.team.index'],
                 ['label' => 'News Posts', 'value' => News::count(), 'icon' => 'news', 'route' => 'admin.news.index'],
                 ['label' => 'Gallery Images', 'value' => Gallery::count(), 'icon' => 'image', 'route' => 'admin.gallery.index'],
@@ -26,7 +26,7 @@ class DashboardController extends Controller
             ],
             'unread' => ContactMessage::where('is_read', false)->count(),
             'messages' => ContactMessage::latest()->take(6)->get(),
-            'recentProperties' => Property::latest()->take(5)->get(),
+            'recentProperties' => Property::with('categories')->latest()->take(5)->get(),
         ]);
     }
 }

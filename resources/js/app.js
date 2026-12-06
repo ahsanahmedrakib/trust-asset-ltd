@@ -168,8 +168,8 @@ function initTestimonials() {
             });
             if (dotsWrap) {
                 Array.from(dotsWrap.children).forEach((dot, idx) => {
-                    dot.classList.toggle('bg-silver-400', idx === index);
-                    dot.classList.toggle('bg-white/30', idx !== index);
+                    dot.classList.toggle('bg-brand-600', idx === index);
+                    dot.classList.toggle('bg-brand-200', idx !== index);
                 });
             }
         };
@@ -183,7 +183,7 @@ function initTestimonials() {
             slides.forEach((_, idx) => {
                 const dot = document.createElement('button');
                 dot.type = 'button';
-                dot.className = 'h-2.5 w-2.5 rounded-full bg-white/30 transition';
+                dot.className = 'h-2.5 w-2.5 rounded-full bg-brand-200 transition';
                 dot.setAttribute('aria-label', 'Go to testimonial ' + (idx + 1));
                 dot.addEventListener('click', () => {
                     show(idx);

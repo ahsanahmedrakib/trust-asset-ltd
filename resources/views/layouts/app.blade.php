@@ -17,8 +17,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="bg-white font-sans text-gray-800 antialiased">
-    <div data-scroll-progress class="fixed left-0 top-0 z-60 h-1 w-0 bg-linear-to-r from-accent-500 via-silver-400 to-leaf-500 transition-[width] duration-150"></div>
+<body class="bg-brand-50 font-sans text-gray-800 antialiased">
+    <div data-scroll-progress class="fixed left-0 top-0 z-60 h-1 w-0 bg-linear-to-r from-brand-400 via-brand-500 to-leaf-400 transition-[width] duration-150"></div>
 
     @include('partials.header')
 
@@ -31,7 +31,7 @@
     @include('partials.floating-socials')
 
     <button type="button" data-back-to-top aria-label="Back to top"
-        class="fixed bottom-6 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-brand-800 text-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:bg-brand-900">
+        class="fixed bottom-6 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-brand-600 text-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:bg-brand-700">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
     </button>
 

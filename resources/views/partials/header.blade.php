@@ -8,7 +8,7 @@
 
 <header class="site-header sticky top-0 z-50">
     {{-- Top contact bar --}}
-    <div class="hidden border-b border-gray-100 bg-white lg:block">
+    <div class="hidden border-b border-brand-100 bg-white lg:block">
         <div class="container-page flex items-center justify-between gap-6 py-3">
             <x-logo />
 
@@ -19,7 +19,7 @@
                     </span>
                     <div>
                         <p class="text-[0.68rem] font-semibold uppercase tracking-wider text-gray-400">Phone Number</p>
-                        <a href="tel:{{ preg_replace('/\s+/', '', setting('phone')) }}" class="text-sm font-semibold text-brand-900 hover:text-accent-600">{{ setting('phone', '+88 01924588707') }}</a>
+                        <a href="tel:{{ preg_replace('/\s+/', '', setting('phone')) }}" class="text-sm font-semibold text-brand-900 hover:text-brand-700">{{ setting('phone', '+88 01924588707') }}</a>
                     </div>
                 </div>
 
@@ -39,7 +39,7 @@
                     </span>
                     <div>
                         <p class="text-[0.68rem] font-semibold uppercase tracking-wider text-gray-400">Email Address</p>
-                        <a href="mailto:{{ setting('email') }}" class="text-sm font-semibold text-brand-900 hover:text-accent-600">{{ setting('email', 'info@trustassetbd.com') }}</a>
+                        <a href="mailto:{{ setting('email') }}" class="text-sm font-semibold text-brand-900 hover:text-brand-700">{{ setting('email', 'info@trustassetbd.com') }}</a>
                     </div>
                 </div>
             </div>
@@ -47,10 +47,10 @@
     </div>
 
     {{-- Navigation bar --}}
-    <div class="bg-brand-900">
+    <div class="border-b-2 border-accent-600 bg-gradient-to-r from-brand-800 via-brand-700 to-brand-600">
         <div class="container-page flex items-center justify-between gap-4">
             <div class="py-2 lg:hidden">
-                <x-logo light />
+                <x-logo class="rounded-lg bg-white px-2 py-1 shadow-soft" />
             </div>
 
             <nav class="hidden items-center gap-7 lg:flex">
@@ -86,24 +86,24 @@
     </div>
 
     {{-- Mobile menu --}}
-    <div data-mobile-menu class="hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-white/10 bg-brand-950 lg:hidden">
+    <div data-mobile-menu class="hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-brand-100 bg-white lg:hidden">
         <nav class="container-page flex flex-col py-4">
-            <a href="{{ route('home') }}" class="border-b border-white/5 py-3 text-sm font-medium text-white/90">Home</a>
-            <a href="{{ route('about') }}" class="border-b border-white/5 py-3 text-sm font-medium text-white/90">About Us</a>
-            <div class="border-b border-white/5 py-3">
-                <a href="{{ route('management.index') }}" class="mb-2 block text-sm font-semibold uppercase tracking-wider text-silver-400">Management</a>
+            <a href="{{ route('home') }}" class="border-b border-gray-100 py-3 text-sm font-medium text-slate-700">Home</a>
+            <a href="{{ route('about') }}" class="border-b border-gray-100 py-3 text-sm font-medium text-slate-700">About Us</a>
+            <div class="border-b border-gray-100 py-3">
+                <a href="{{ route('management.index') }}" class="mb-2 block text-sm font-semibold uppercase tracking-wider text-brand-700">Management</a>
                 <div class="flex flex-col gap-2 pl-3">
-                    <a href="{{ route('management.show', 'chairman') }}" class="text-sm text-white/80">Message From Chairman</a>
-                    <a href="{{ route('management.show', 'managing-director') }}" class="text-sm text-white/80">Managing Director</a>
-                    <a href="{{ route('management.show', 'advisor-ceo') }}" class="text-sm text-white/80">Director &amp; Advisor</a>
+                    <a href="{{ route('management.show', 'chairman') }}" class="text-sm text-slate-600">Message From Chairman</a>
+                    <a href="{{ route('management.show', 'managing-director') }}" class="text-sm text-slate-600">Managing Director</a>
+                    <a href="{{ route('management.show', 'advisor-ceo') }}" class="text-sm text-slate-600">Director &amp; Advisor</a>
                 </div>
             </div>
-            <a href="{{ route('projects.index') }}" class="border-b border-white/5 py-3 text-sm font-medium text-white/90">Our Project</a>
-            <a href="{{ route('activities.index') }}" class="border-b border-white/5 py-3 text-sm font-medium text-white/90">Activities</a>
-            <a href="{{ route('gallery.index') }}" class="border-b border-white/5 py-3 text-sm font-medium text-white/90">Gallery</a>
-            <a href="{{ route('news.index') }}" class="border-b border-white/5 py-3 text-sm font-medium text-white/90">News</a>
-            <a href="{{ route('contact') }}" class="py-3 text-sm font-medium text-white/90">Contact Us</a>
-            <div class="mt-3"><x-socials variant="light" /></div>
+            <a href="{{ route('projects.index') }}" class="border-b border-gray-100 py-3 text-sm font-medium text-slate-700">Our Project</a>
+            <a href="{{ route('activities.index') }}" class="border-b border-gray-100 py-3 text-sm font-medium text-slate-700">Activities</a>
+            <a href="{{ route('gallery.index') }}" class="border-b border-gray-100 py-3 text-sm font-medium text-slate-700">Gallery</a>
+            <a href="{{ route('news.index') }}" class="border-b border-gray-100 py-3 text-sm font-medium text-slate-700">News</a>
+            <a href="{{ route('contact') }}" class="py-3 text-sm font-medium text-slate-700">Contact Us</a>
+            <div class="mt-3"><x-socials variant="dark" /></div>
         </nav>
     </div>
 </header>

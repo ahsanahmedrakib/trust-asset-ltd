@@ -8,15 +8,15 @@
         subtitle="Explore our portfolio of thoughtfully designed apartments, commercial spaces and residential communities."
         crumb="Our Project" />
 
-    <section class="bg-white py-14 sm:py-16 lg:py-20">
+    <section class="bg-brand-50 py-14 sm:py-16 lg:py-20">
         <div class="container-page">
             <div class="flex flex-col gap-6 rounded-xl bg-brand-50/70 p-5 ring-1 ring-brand-100 lg:flex-row lg:items-center lg:justify-between" data-reveal="up">
                 <div class="flex flex-wrap items-center gap-2">
                     <a href="{{ route('projects.index', ['q' => request('q')]) }}"
-                        class="badge {{ ! request('category') ? 'bg-brand-800 text-white' : 'bg-white text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100' }}">All</a>
+                        class="badge {{ ! request('category') ? 'bg-brand-600 text-white' : 'bg-white text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100' }}">All</a>
                     @foreach ($categories as $category)
-                        <a href="{{ route('projects.index', ['category' => $category, 'q' => request('q')]) }}"
-                            class="badge {{ request('category') === $category ? 'bg-brand-800 text-white' : 'bg-white text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100' }}">{{ $category }}</a>
+                        <a href="{{ route('projects.index', ['category' => $category->slug, 'q' => request('q')]) }}"
+                            class="badge {{ request('category') === $category->slug ? 'bg-brand-600 text-white' : 'bg-white text-brand-800 ring-1 ring-brand-200 hover:bg-brand-100' }}">{{ $category->name }} <span class="ml-1 opacity-60">{{ $category->properties_count }}</span></a>
                     @endforeach
                 </div>
 

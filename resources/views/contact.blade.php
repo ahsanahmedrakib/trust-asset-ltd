@@ -8,10 +8,10 @@
         subtitle="We would love to hear from you. Reach out for project details, site visits or any enquiry."
         crumb="Contact Us" />
 
-    <section class="bg-white py-14 sm:py-16 lg:py-20">
+    <section class="bg-brand-50 py-14 sm:py-16 lg:py-20">
         <div class="container-page grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <div class="space-y-6" data-reveal="left">
-                <div class="rounded-xl bg-brand-950 p-8 text-white shadow-card">
+                <div class="rounded-xl bg-brand-600 p-8 text-white shadow-card">
                     <h2 class="font-display text-2xl font-semibold">Get in Touch</h2>
                     <span class="mt-2 block h-0.5 w-12 rounded bg-silver-400"></span>
                     <ul class="mt-6 space-y-5 text-sm">
@@ -68,7 +68,7 @@
                     <p class="mt-2 text-sm text-gray-500">Fill in the form below and our team will get back to you as soon as possible.</p>
 
                     @if ($errors->any())
-                        <div class="mt-5 rounded-lg border border-accent-500/30 bg-accent-500/5 p-4 text-sm text-accent-700">
+                        <div class="mt-5 rounded-lg border border-brand-400/30 bg-brand-400/5 p-4 text-sm text-brand-700">
                             Please review the highlighted fields and try again.
                         </div>
                     @endif
@@ -77,14 +77,14 @@
                         @csrf
                         <div class="grid gap-5 sm:grid-cols-2">
                             <div>
-                                <label for="name" class="label">Full Name <span class="text-accent-600">*</span></label>
-                                <input id="name" name="name" type="text" value="{{ old('name') }}" required class="input @error('name') border-accent-500 @enderror" placeholder="Your name">
-                                @error('name')<p class="mt-1 text-xs text-accent-600">{{ $message }}</p>@enderror
+                                <label for="name" class="label">Full Name <span class="text-brand-600">*</span></label>
+                                <input id="name" name="name" type="text" value="{{ old('name') }}" required class="input @error('name') border-brand-400 @enderror" placeholder="Your name">
+                                @error('name')<p class="mt-1 text-xs text-brand-600">{{ $message }}</p>@enderror
                             </div>
                             <div>
-                                <label for="email" class="label">Email Address <span class="text-accent-600">*</span></label>
-                                <input id="email" name="email" type="email" value="{{ old('email') }}" required class="input @error('email') border-accent-500 @enderror" placeholder="you@example.com">
-                                @error('email')<p class="mt-1 text-xs text-accent-600">{{ $message }}</p>@enderror
+                                <label for="email" class="label">Email Address <span class="text-brand-600">*</span></label>
+                                <input id="email" name="email" type="email" value="{{ old('email') }}" required class="input @error('email') border-brand-400 @enderror" placeholder="you@example.com">
+                                @error('email')<p class="mt-1 text-xs text-brand-600">{{ $message }}</p>@enderror
                             </div>
                         </div>
 
@@ -100,9 +100,9 @@
                         </div>
 
                         <div>
-                            <label for="message" class="label">Message <span class="text-accent-600">*</span></label>
-                            <textarea id="message" name="message" rows="5" required class="input @error('message') border-accent-500 @enderror" placeholder="Write your message...">{{ old('message') }}</textarea>
-                            @error('message')<p class="mt-1 text-xs text-accent-600">{{ $message }}</p>@enderror
+                            <label for="message" class="label">Message <span class="text-brand-600">*</span></label>
+                            <textarea id="message" name="message" rows="5" required class="input @error('message') border-brand-400 @enderror" placeholder="Write your message...">{{ old('message') }}</textarea>
+                            @error('message')<p class="mt-1 text-xs text-brand-600">{{ $message }}</p>@enderror
                         </div>
 
                         <button type="submit" class="btn-accent w-full sm:w-auto">
