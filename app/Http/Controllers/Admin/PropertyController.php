@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Admin\Concerns\HandlesUploads;
+use App\Http\Controllers\Controller;
+use App\Models\Property;
+use Illuminate\Http\Request;
+
+class PropertyController extends Controller
+{
+    use HandlesUploads;
+
+    public function index()
+    {
+        return view('admin.properties.index', [
+            'properties' => Property::orderBy('sort_order')->paginate(10),
+        ]);
+    }
+
+    public function create()
+    {
+        return view('admin.properties.form', ['property' => new Property(['is_published' => true])]);
+    }
+
+    public function store(Request $request)
+    {
+        $data = $this->validated($request);
+        $data['image'] = $this->uploadImage($request, 'image');
+        Property::create($data);
+
+        return redirect()->route('admin.properties.index')->with('success', 'Property created successfully.');
+    }
+
+    public function edit(Property $property)
+    {
+        return view('admin.properties.form', compact('property'));
+    }
+
+    public function update(Request $request, Property $property)
+    {
+        $data = $this->validated($request);
+        $data['image'] = $this->uploadImage($request, 'image', $property->image);
+        $property->update($data);
+
+        return redirect()->route('admin.properties.index')->with('success', 'Property updated successfully.');
+    }
+
+    public function destroy(Property $property)
+    {
+        $this->deleteImage($property->image);
+        $property->delete();
+
+        return redirect()->route('admin.properties.index')->with('success', 'Property deleted.');
+    }
+
+    private function validated(Request $request): array
+    {
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:180'],
+            'slug' => ['nullable', 'string', 'max:180'],
+            'category' => ['required', 'string', 'max:80'],
+            'location' => ['nullable', 'string', 'max:180'],
+            'short_description' => ['nullable', 'string', 'max:500'],
+            'description' => ['nullable', 'string'],
+            'total_area' => ['nullable', 'string', 'max:60'],
+            'bedrooms' => ['nullable', 'integer', 'min:0', 'max:100'],
+            'bathrooms' => ['nullable', 'integer', 'min:0', 'max:100'],
+            'garage' => ['nullable', 'integer', 'min:0', 'max:100'],
+            'price' => ['nullable', 'string', 'max:80'],
+            'image' => ['nullable', 'image', 'max:4096'],
+            'sort_order' => ['nullable', 'integer', 'min:0'],
+        ]);
+
+        $data['is_featured'] = $request->boolean('is_featured');
+        $data['is_published'] = $request->boolean('is_published');
+        $data['sort_order'] = $data['sort_order'] ?? 0;
+
+        return $data;
+    }
+}

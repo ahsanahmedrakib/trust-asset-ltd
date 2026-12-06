@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 96" role="img" aria-label="Trust Asset Limited">
+  <g>
+    <polygon points="4,4 24,4 44,46 24,46" fill="#1f7a3f"/>
+    <polygon points="28,4 48,4 68,46 48,46" fill="#c8102e"/>
+    <polygon points="52,4 72,4 82,24 76,40 66,40" fill="#c8102e"/>
+    <circle cx="62" cy="58" r="13" fill="#17386f"/>
+    <polygon points="4,4 24,4 44,46 24,46" fill="url(#lg)" opacity="0"/>
+  </g>
+  <text x="2" y="88" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" letter-spacing="0.4" fill="#0a1a33">TRUST ASSET LIMITED</text>
+</svg>

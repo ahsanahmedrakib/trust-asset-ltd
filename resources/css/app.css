@@ -1,0 +1,300 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-display: 'Playfair Display', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+
+    --color-brand-50: #eff2fb;
+    --color-brand-100: #dce3f6;
+    --color-brand-200: #bcc9ee;
+    --color-brand-300: #93a7e3;
+    --color-brand-400: #6a80d5;
+    --color-brand-500: #4a5fc6;
+    --color-brand-600: #2f4bb0;
+    --color-brand-700: #213e8e;
+    --color-brand-800: #1c3376;
+    --color-brand-900: #172a5e;
+    --color-brand-950: #0c1738;
+
+    --color-accent-50: #fdf2f4;
+    --color-accent-100: #fbe0e4;
+    --color-accent-200: #f6c1c9;
+    --color-accent-300: #ef94a2;
+    --color-accent-400: #e45e73;
+    --color-accent-500: #d3324d;
+    --color-accent-600: #b91935;
+    --color-accent-700: #9c122c;
+    --color-accent-800: #821327;
+    --color-accent-900: #6f1324;
+    --color-accent-950: #3d0712;
+
+    --color-leaf-50: #effaf5;
+    --color-leaf-100: #d8f3e7;
+    --color-leaf-200: #b3e6d1;
+    --color-leaf-300: #80d1b5;
+    --color-leaf-400: #4ab595;
+    --color-leaf-500: #269a7c;
+    --color-leaf-600: #0d6a4f;
+    --color-leaf-700: #0c5a44;
+    --color-leaf-800: #0c4838;
+    --color-leaf-900: #0a3b2f;
+    --color-leaf-950: #04211a;
+
+    --color-silver-50: #f8f8fa;
+    --color-silver-100: #f1f1f4;
+    --color-silver-200: #e5e4ea;
+    --color-silver-300: #d5d4db;
+    --color-silver-400: #c6c5cc;
+    --color-silver-500: #bcbbc0;
+    --color-silver-600: #a3a2a9;
+    --color-silver-700: #85848b;
+    --color-silver-800: #6b6a70;
+    --color-silver-900: #58575c;
+    --color-silver-950: #333236;
+
+    --shadow-soft: 0 18px 45px -20px rgba(10, 26, 51, 0.35);
+    --shadow-card: 0 25px 60px -30px rgba(10, 26, 51, 0.45);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        color: #1f2937;
+        background-color: #ffffff;
+        overflow-x: hidden;
+    }
+
+    button,
+    [role='button'],
+    input[type='submit'],
+    input[type='button'],
+    input[type='reset'] {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    input[type='submit']:disabled,
+    input[type='button']:disabled,
+    input[type='reset']:disabled {
+        cursor: not-allowed;
+    }
+
+    ::selection {
+        background-color: var(--color-brand-800);
+        color: #fff;
+    }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #eef2f8;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: var(--color-brand-700);
+        border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-brand-900);
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .font-display {
+        font-family: var(--font-display);
+    }
+
+    .btn,
+    .btn-primary,
+    .btn-accent,
+    .btn-outline,
+    .btn-ghost-light {
+        @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    }
+
+    .btn-primary {
+        @apply bg-brand-800 text-white shadow-soft hover:-translate-y-0.5 hover:bg-brand-900 hover:shadow-card focus-visible:ring-brand-700;
+    }
+
+    .btn-accent {
+        @apply bg-accent-600 text-white shadow-soft hover:-translate-y-0.5 hover:bg-accent-700 focus-visible:ring-accent-500;
+    }
+
+    .btn-outline {
+        @apply border border-brand-200 bg-white/80 text-brand-800 hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-50;
+    }
+
+    .btn-ghost-light {
+        @apply border border-white/40 text-white hover:border-white hover:bg-white/10;
+    }
+
+    .section-eyebrow {
+        @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-accent-600;
+    }
+
+    .section-title {
+        @apply font-display text-3xl font-semibold leading-tight text-brand-950 sm:text-4xl;
+    }
+
+    .link-underline {
+        @apply relative inline-block;
+    }
+    .link-underline::after {
+        content: '';
+        @apply absolute -bottom-1 left-0 h-0.5 w-0 bg-accent-500 transition-all duration-300;
+    }
+    .link-underline:hover::after {
+        @apply w-full;
+    }
+
+    .card-hover {
+        @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-card;
+    }
+
+    .input {
+        @apply w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-sm text-gray-800 shadow-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-gray-700;
+    }
+
+    .badge {
+        @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+    }
+}
+
+/* ---------- Scroll reveal (works scrolling up AND down) ---------- */
+/* Hiding is scoped to .js-reveal so content stays visible without JS. */
+.js-reveal [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0);
+    transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+.js-reveal [data-reveal='up'] {
+    transform: translate3d(0, 42px, 0);
+}
+.js-reveal [data-reveal='down'] {
+    transform: translate3d(0, -42px, 0);
+}
+.js-reveal [data-reveal='left'] {
+    transform: translate3d(-56px, 0, 0);
+}
+.js-reveal [data-reveal='right'] {
+    transform: translate3d(56px, 0, 0);
+}
+.js-reveal [data-reveal='zoom'] {
+    transform: scale(0.9);
+}
+.js-reveal [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .js-reveal [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .animate-float,
+    .animate-float-slow,
+    .animate-marquee {
+        animation: none !important;
+    }
+}
+
+/* ---------- Ambient animations ---------- */
+@keyframes floaty {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-14px);
+    }
+}
+.animate-float {
+    animation: floaty 6s ease-in-out infinite;
+}
+.animate-float-slow {
+    animation: floaty 9s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.animate-fade-up {
+    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+.animate-marquee {
+    animation: marquee 30s linear infinite;
+}
+
+.hero-grid {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+
+.nav-link {
+    @apply relative text-sm font-medium text-white/90 transition-colors hover:text-white;
+}
+.nav-link::after {
+    content: '';
+    @apply absolute bottom-2.5 left-0 h-0.5 w-0 rounded-full bg-silver-400 transition-all duration-300;
+}
+.nav-link:hover::after,
+.nav-link.is-active::after {
+    @apply w-full;
+}
+
+/* header shrink on scroll */
+.site-header.is-scrolled {
+    box-shadow: 0 16px 40px -24px rgba(10, 26, 51, 0.6);
+}
+.site-header.is-scrolled .brand-mark {
+    transform: scale(0.92);
+}
+
+/* simple lightbox */
+.lightbox[hidden] {
+    display: none;
+}
