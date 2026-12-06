@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@trustassetbd.com'],
+            ['email' => 'admin@trustassetbd.net'],
             ['name' => 'Site Administrator', 'password' => Hash::make('Admin@12345')]
         );
 
@@ -29,9 +29,9 @@ class DatabaseSeeder extends Seeder
             'tagline' => 'Your Trusted Partner',
             'phone' => '+88 01726 850 822',
             'phone_alt' => '+88 01924 588 707',
-            'email' => 'info@trustassetbd.com',
-            'email_alt' => 'm.gm@trustassetbd.com',
-            'website' => 'www.trustassetbd.com',
+            'email' => 'info@trustassetbd.net',
+            'email_alt' => 'm.gm@trustassetbd.net',
+            'website' => 'www.trustassetbd.net',
             'address' => 'House-1244 (5th Floor), Road-09 (Main Road), Mirpur DOHS, Dhaka-1216, Bangladesh',
             'address_short' => 'House-1244 (5th Floor), Road-09, Mirpur DOHS, Dhaka-1216',
             'whatsapp' => 'https://wa.me/8801924588707',
@@ -237,7 +237,7 @@ class DatabaseSeeder extends Seeder
                 'categories' => ['apartment', 'handed-over'],
                 'location' => $address,
                 'short_description' => 'A completed and successfully handed-over Trust Asset residential project.',
-                'description' => $title.' is one of the many residential projects successfully completed and handed over by Trust Asset Ltd. The project reflects our continued commitment to quality construction, thoughtful design and on-time delivery for our valued clients.',
+                'description' => $title . ' is one of the many residential projects successfully completed and handed over by Trust Asset Ltd. The project reflects our continued commitment to quality construction, thoughtful design and on-time delivery for our valued clients.',
                 'details' => [
                     ['label' => 'Project Name', 'value' => $title],
                     ['label' => 'Project Address', 'value' => $address],
@@ -250,7 +250,7 @@ class DatabaseSeeder extends Seeder
                 'bathrooms' => null,
                 'garage' => null,
                 'price' => 'Handed Over',
-                'image' => 'images/real/'.$image,
+                'image' => 'images/real/' . $image,
                 'gallery' => [],
                 'is_featured' => $title === 'Trust Asset Aanjan',
                 'sort_order' => $sort++,

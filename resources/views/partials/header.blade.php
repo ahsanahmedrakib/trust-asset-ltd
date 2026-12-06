@@ -39,7 +39,7 @@
                     </span>
                     <div>
                         <p class="text-[0.68rem] font-semibold uppercase tracking-wider text-gray-400">Email Address</p>
-                        <a href="mailto:{{ setting('email') }}" class="text-sm font-semibold text-brand-900 hover:text-brand-700">{{ setting('email', 'info@trustassetbd.com') }}</a>
+                        <a href="mailto:{{ setting('email') }}" class="text-sm font-semibold text-brand-900 hover:text-brand-700">{{ setting('email', 'info@trustassetbd.net') }}</a>
                     </div>
                 </div>
             </div>
