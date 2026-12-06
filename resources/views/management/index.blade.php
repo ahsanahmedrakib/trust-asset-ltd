@@ -19,9 +19,9 @@
             <div class="mt-12 space-y-8">
                 @foreach ($members as $index => $member)
                     <article class="group grid overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-gray-100 lg:grid-cols-[320px_1fr]" data-reveal="{{ $index % 2 === 0 ? 'left' : 'right' }}">
-                        <a href="{{ route('management.show', $member) }}" class="relative block min-h-[300px] overflow-hidden bg-brand-100">
+                        <a href="{{ route('management.show', $member) }}" class="relative block min-h-75 overflow-hidden bg-brand-100">
                             <img src="{{ media_url($member->photo, 'images/team/abdul-faiz-chairman.jpeg') }}" alt="{{ $member->name }}" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105">
-                            <span class="absolute inset-0 bg-gradient-to-t from-brand-950/40 to-transparent"></span>
+                            <span class="absolute inset-0 bg-linear-to-t from-brand-950/40 to-transparent"></span>
                         </a>
                         <div class="flex flex-col justify-center p-6 sm:p-9">
                             <span class="badge w-fit bg-brand-50 text-brand-800">{{ $member->designation }}</span>
@@ -54,7 +54,7 @@
             @php
                 $rows = [
                     ['Name of the Company', 'Trust Asset Ltd'],
-                    ['Name of the Chairman', 'W/Cdr Khondaker Abul Faiz Md Mohibullah, psc (retd)'],
+                    ['Name of the Chairman', 'W/Cdr Khondaker Abul Faiz Md Mohibullah, psc (Retd)'],
                     ['Name of the Managing Director', 'Maisha Farzana'],
                     ['No. of Director', '02 (Two)'],
                     ['Registered Address', 'House-1244 (5th Floor), Road - 09, DOHS, Mirpur, Dhaka-1216'],
@@ -79,7 +79,7 @@
 
             <div class="mt-10 overflow-hidden rounded-xl bg-white shadow-card ring-1 ring-gray-100" data-reveal="up">
                 <div class="overflow-x-auto">
-                    <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+                    <table class="w-full min-w-160 border-collapse text-left text-sm">
                         <thead>
                             <tr class="bg-brand-800 text-white">
                                 <th class="w-1/3 px-6 py-4 font-semibold">Name of the Company</th>

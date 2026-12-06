@@ -38,7 +38,7 @@ class DatabaseSeeder extends Seeder
             'twitter' => 'https://twitter.com',
             'linkedin' => 'https://linkedin.com',
             'youtube' => 'https://youtube.com',
-            'chairman_name' => 'W/Cdr Khondaker Abul Faiz Md Mohibullah, psc (retd)',
+            'chairman_name' => 'W/Cdr Khondaker Abul Faiz Md Mohibullah, psc (Retd)',
             'map_embed' => 'https://www.google.com/maps?q=Mirpur%20DOHS%20Dhaka&output=embed',
             'about_intro' => 'Trust Asset Ltd. is one of the fastest growing Construction/Real Estate companies in Bangladesh. Under the guidance of our top management, our team of expert Engineers and Architects are committed to revolutionize the modern real estate industry of Bangladesh through achieving total satisfaction of our coveted customers.',
             'vision' => 'To be the most preferred innovative construction company of the World.',
@@ -51,7 +51,7 @@ class DatabaseSeeder extends Seeder
 
         $members = [
             [
-                'name' => 'W/Cdr Khondaker Abul Faiz Md Mohibullah, psc (retd)',
+                'name' => 'W/Cdr Khondaker Abul Faiz Md Mohibullah, psc (Retd)',
                 'slug' => 'chairman',
                 'designation' => 'Chairman',
                 'photo' => 'images/team/abdul-faiz-chairman.jpeg',
@@ -67,7 +67,7 @@ class DatabaseSeeder extends Seeder
                 'bio' => 'An exuberant young talent, Ms. Maisha Farzana is the daughter of the Chairman of the company. She is a BSC Engineer in EEE.',
             ],
             [
-                'name' => 'Commodore A K M Faruque Hassan, (N), AFWC, NDU, PSC, Navy (rtd)',
+                'name' => 'Commodore A K M Faruque Hassan, (N), AFWC, NDU, PSC, Navy (Retd)',
                 'slug' => 'advisor-ceo',
                 'designation' => 'Advisor & CEO',
                 'photo' => 'images/team/faruque-hasan.jpeg',
