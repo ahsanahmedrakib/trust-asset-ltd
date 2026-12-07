@@ -101,7 +101,7 @@ function initReveal() {
                 }
             });
         },
-        { threshold: 0.14, rootMargin: '0px 0px -8% 0px' }
+        { threshold: 0, rootMargin: '0px 0px -8% 0px' }
     );
 
     items.forEach((el) => observer.observe(el));
@@ -211,14 +211,20 @@ function initTestimonials() {
 /* Gallery lightbox                                                   */
 /* ------------------------------------------------------------------ */
 function initLightbox() {
-    const triggers = document.querySelectorAll('[data-lightbox]');
+    const triggers = Array.from(document.querySelectorAll('[data-lightbox]'));
     if (!triggers.length) return;
 
     const overlay = document.createElement('div');
     overlay.className =
-        'lightbox fixed inset-0 z-[100] hidden items-center justify-center bg-brand-950/90 p-4 backdrop-blur-sm sm:p-8';
+        'lightbox fixed inset-0 z-100 hidden items-center justify-center bg-brand-950/90 p-4 backdrop-blur-sm sm:p-8';
     overlay.innerHTML = `
-        <button type="button" data-lightbox-close class="absolute right-5 top-5 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-2xl text-white transition hover:bg-white/20">&times;</button>
+        <button type="button" data-lightbox-close aria-label="Close" class="absolute right-5 top-5 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-2xl text-white transition hover:bg-white/20">&times;</button>
+        <button type="button" data-lightbox-prev aria-label="Previous image" class="absolute left-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:left-6">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+        </button>
+        <button type="button" data-lightbox-next aria-label="Next image" class="absolute right-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:right-6">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+        </button>
         <figure class="flex h-full max-h-full w-full max-w-7xl flex-col items-center justify-center gap-3">
             <div data-lightbox-stage role="img" class="h-full w-full rounded-xl bg-brand-950/40 bg-contain bg-center bg-no-repeat shadow-2xl"></div>
             <figcaption data-lightbox-caption class="max-w-3xl rounded-lg bg-white/95 px-5 py-2.5 text-center text-sm font-medium text-brand-900 backdrop-blur"></figcaption>
@@ -227,12 +233,25 @@ function initLightbox() {
 
     const stage = overlay.querySelector('[data-lightbox-stage]');
     const caption = overlay.querySelector('[data-lightbox-caption]');
+    const prevBtn = overlay.querySelector('[data-lightbox-prev]');
+    const nextBtn = overlay.querySelector('[data-lightbox-next]');
+    let index = 0;
 
-    const open = (src, text) => {
+    const show = (i) => {
+        index = (i + triggers.length) % triggers.length;
+        const trigger = triggers[index];
+        const src = trigger.dataset.lightbox;
+        const text = trigger.dataset.caption || trigger.getAttribute('aria-label') || '';
         stage.style.backgroundImage = `url(${JSON.stringify(src)})`;
         stage.setAttribute('aria-label', text || 'Gallery image');
-        caption.textContent = text || '';
+        caption.textContent = text;
         caption.hidden = !text;
+        prevBtn.hidden = triggers.length < 2;
+        nextBtn.hidden = triggers.length < 2;
+    };
+
+    const open = (i) => {
+        show(i);
         overlay.hidden = false;
         overlay.classList.remove('hidden');
         overlay.classList.add('flex');
@@ -245,14 +264,22 @@ function initLightbox() {
         document.body.classList.remove('overflow-hidden');
     };
 
-    triggers.forEach((trigger) => {
-        trigger.addEventListener('click', () => open(trigger.dataset.lightbox, trigger.dataset.caption));
+    triggers.forEach((trigger, i) => {
+        trigger.addEventListener('click', (event) => {
+            event.preventDefault();
+            open(i);
+        });
     });
+    prevBtn.addEventListener('click', () => show(index - 1));
+    nextBtn.addEventListener('click', () => show(index + 1));
     overlay.addEventListener('click', (event) => {
         if (event.target === overlay || event.target.closest('[data-lightbox-close]')) close();
     });
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !overlay.hidden) close();
+        if (overlay.hidden) return;
+        if (event.key === 'Escape') close();
+        else if (event.key === 'ArrowLeft') show(index - 1);
+        else if (event.key === 'ArrowRight') show(index + 1);
     });
 }
 

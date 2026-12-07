@@ -24,7 +24,7 @@
                     <button type="button"
                         data-lightbox="{{ media_url($item->image) }}"
                         data-caption="{{ $item->title }}"
-                        class="group relative block aspect-[4/3] overflow-hidden rounded-xl bg-brand-100 shadow-soft ring-1 ring-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 {{ $index === 0 ? 'sm:col-span-2 lg:col-span-2' : '' }} {{ $index === 1 ? 'lg:aspect-auto lg:h-full' : '' }}"
+                        class="group relative block aspect-4/3 overflow-hidden rounded-xl bg-brand-100 shadow-soft ring-1 ring-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 {{ $index === 0 ? 'sm:col-span-2 lg:col-span-2' : '' }} {{ $index === 1 ? 'lg:aspect-auto lg:h-full' : '' }}"
                         data-reveal="zoom" style="--reveal-delay:{{ ($index % 3) * 80 }}ms">
                         <img src="{{ media_url($item->image) }}" alt="{{ $item->title ?? 'Gallery image' }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" loading="lazy">
                         <span class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 text-left">

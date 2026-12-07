@@ -5,7 +5,7 @@
 @section('subheading', 'Welcome back, ' . (auth()->user()->name ?? 'Admin'))
 
 @section('content')
-    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-900 to-brand-700 p-6 text-white shadow-card sm:p-8">
+    <div class="relative overflow-hidden rounded-2xl bg-linear-to-r from-brand-900 to-brand-700 p-6 text-white shadow-card sm:p-8">
         <div class="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full border border-white/10"></div>
         <div class="pointer-events-none absolute -bottom-16 right-24 h-56 w-56 rounded-full border border-white/10"></div>
         <div class="relative flex flex-col justify-between gap-6 sm:flex-row sm:items-center">

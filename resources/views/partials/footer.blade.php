@@ -9,7 +9,7 @@
 @endphp
 
 <footer class="relative overflow-hidden bg-brand-800 text-silver-300">
-    <div class="h-1 w-full bg-gradient-to-r from-accent-600 via-brand-500 to-leaf-600"></div>
+    <div class="h-1 w-full bg-linear-to-r from-accent-600 via-brand-500 to-leaf-600"></div>
     <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-600/10 blur-3xl"></div>
     <div class="pointer-events-none absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-leaf-600/10 blur-3xl"></div>
 

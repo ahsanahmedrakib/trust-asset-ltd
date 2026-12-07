@@ -13,7 +13,7 @@
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @forelse ($activities as $index => $activity)
                     <article class="group overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-gray-100 card-hover" data-reveal="up" style="--reveal-delay:{{ ($index % 3) * 90 }}ms">
-                        <div class="relative aspect-[4/3] overflow-hidden">
+                        <div class="relative aspect-4/3 overflow-hidden">
                             <img src="{{ media_url($activity->image, 'images/real/handover-01.jpg') }}" alt="{{ $activity->title }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" loading="lazy">
                             @if ($activity->activity_date)
                                 <span class="absolute left-4 top-4 rounded-md bg-white/95 px-3 py-1.5 text-xs font-semibold text-brand-900 shadow">

@@ -1,9 +1,9 @@
 @props(['property'])
 
 <article class="group flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-gray-100 card-hover">
-    <a href="{{ route('projects.show', $property) }}" class="relative block aspect-[4/3] overflow-hidden">
+    <a href="{{ route('projects.show', $property) }}" class="relative block aspect-4/3 overflow-hidden">
         <img src="{{ media_url($property->image, 'images/real/dream-garden-day.jpg') }}" alt="{{ $property->title }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" loading="lazy">
-        <span class="absolute inset-0 bg-gradient-to-t from-brand-950/60 via-transparent to-transparent"></span>
+        <span class="absolute inset-0 bg-linear-to-t from-brand-950/60 via-transparent to-transparent"></span>
         <span class="badge absolute left-4 top-4 bg-brand-600 text-white">{{ $property->categories->first()?->name ?? 'Project' }}</span>
         @if ($property->is_featured)
             <span class="badge absolute right-4 top-4 bg-brand-500 text-white">Featured</span>

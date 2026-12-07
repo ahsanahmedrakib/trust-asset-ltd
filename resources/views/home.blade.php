@@ -8,7 +8,7 @@
     @endphp
     {{-- ===================== HERO ===================== --}}
     <section class="relative isolate overflow-hidden bg-brand-50">
-        <div class="absolute inset-0 bg-gradient-to-br from-brand-50 via-brand-100 to-brand-200/70"></div>
+        <div class="absolute inset-0 bg-linear-to-br from-brand-50 via-brand-100 to-brand-200/70"></div>
         <div class="absolute inset-0 hero-grid opacity-40"></div>
         <div data-parallax="0.12" class="pointer-events-none absolute -left-20 top-24 h-64 w-64 rounded-full bg-brand-200/40 blur-3xl"></div>
         <div data-parallax="-0.08" class="pointer-events-none absolute -right-10 bottom-10 h-72 w-72 rounded-full bg-brand-300/30 blur-3xl"></div>
@@ -57,7 +57,7 @@
                 <div class="relative mx-auto max-w-md">
                     <div class="absolute -inset-4 rounded-2xl border border-brand-200"></div>
                     <div class="overflow-hidden rounded-xl shadow-card ring-1 ring-brand-100">
-                        <img src="{{ media_url($heroProject->image ?? null, 'images/real/dream-garden-day.jpg') }}" alt="{{ $heroProject->title ?? 'Trust Asset featured project' }}" class="h-[420px] w-full object-cover">
+                        <img src="{{ media_url($heroProject->image ?? null, 'images/real/dream-garden-day.jpg') }}" alt="{{ $heroProject->title ?? 'Trust Asset featured project' }}" class="h-105 w-full object-cover">
                     </div>
                     <div class="animate-float absolute -left-8 top-8 rounded-lg bg-white px-4 py-3 shadow-card">
                         <p class="text-[0.65rem] font-semibold uppercase tracking-wider text-slate-400">Since</p>
@@ -96,7 +96,7 @@
         <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div class="relative" data-reveal="left">
                 <div class="overflow-hidden rounded-xl shadow-card ring-1 ring-gray-100">
-                    <img src="{{ asset('images/real/heaven-light-day.jpg') }}" alt="Trust Asset project" class="h-[380px] w-full object-cover sm:h-[460px]">
+                    <img src="{{ asset('images/real/heaven-light-day.jpg') }}" alt="Trust Asset project" class="h-95 w-full object-cover sm:h-115">
                 </div>
                 <div class="absolute -bottom-6 left-6 flex items-center gap-4 rounded-lg bg-white px-5 py-4 shadow-card ring-1 ring-gray-100">
                     <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand-600">
@@ -150,7 +150,7 @@
                 <div class="relative mx-auto w-full max-w-sm" data-reveal="left">
                     <div class="absolute -left-4 -top-4 h-full w-full rounded-xl border-2 border-brand-300"></div>
                     <div class="relative overflow-hidden rounded-xl shadow-card">
-                        <img src="{{ media_url($chairman->photo, 'images/team/abdul-faiz-chairman.jpeg') }}" alt="{{ $chairman->name }}" class="h-[420px] w-full object-cover object-top">
+                        <img src="{{ media_url($chairman->photo, 'images/team/abdul-faiz-chairman.jpeg') }}" alt="{{ $chairman->name }}" class="h-105 w-full object-cover object-top">
                     </div>
                     <div class="absolute -bottom-5 right-4 rounded-lg bg-brand-600 px-5 py-3 text-white shadow-card">
                         <p class="text-[0.65rem] uppercase tracking-wider text-white/70">Chairman</p>
@@ -235,9 +235,9 @@
             <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($leaders as $index => $member)
                     <article class="group overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-gray-100 card-hover" data-reveal="up" style="--reveal-delay:{{ $index * 100 }}ms">
-                        <a href="{{ route('management.show', $member) }}" class="relative block aspect-[4/5] overflow-hidden bg-brand-100">
+                        <a href="{{ route('management.show', $member) }}" class="relative block aspect-4/5 overflow-hidden bg-brand-100">
                             <img src="{{ media_url($member->photo, 'images/team/abdul-faiz-chairman.jpeg') }}" alt="{{ $member->name }}" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105" loading="lazy">
-                            <span class="absolute inset-0 bg-gradient-to-t from-brand-950/70 via-transparent to-transparent"></span>
+                            <span class="absolute inset-0 bg-linear-to-t from-brand-950/70 via-transparent to-transparent"></span>
                             <span class="absolute bottom-4 left-4 right-4">
                                 <span class="text-xs font-medium uppercase tracking-wider text-brand-200">{{ $member->designation }}</span>
                                 <span class="mt-1 block font-display text-lg font-semibold leading-tight text-white">{{ $member->name }}</span>
@@ -264,7 +264,7 @@
             </div>
 
             <div class="relative mx-auto mt-10 max-w-3xl" data-slider data-reveal="zoom">
-                <div class="relative min-h-[260px] sm:min-h-[220px]">
+                <div class="relative min-h-65 sm:min-h-55">
                     @foreach ($testimonials as $index => $testimonial)
                         <div data-slide class="{{ $index === 0 ? '' : 'hidden' }} text-center">
                             <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand-600 font-display text-xl font-semibold text-white ring-1 ring-brand-200">
@@ -305,7 +305,7 @@
     {{-- ===================== CTA ===================== --}}
     <section class="bg-brand-50 py-14 sm:py-16">
         <div class="container-page">
-            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-600 to-brand-500 px-6 py-10 shadow-card sm:px-12 sm:py-12" data-reveal="up">
+            <div class="relative overflow-hidden rounded-2xl bg-linear-to-r from-brand-600 to-brand-500 px-6 py-10 shadow-card sm:px-12 sm:py-12" data-reveal="up">
                 <div class="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full border border-white/20"></div>
                 <div class="pointer-events-none absolute -bottom-16 right-16 h-56 w-56 rounded-full border border-white/20"></div>
                 <div class="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">

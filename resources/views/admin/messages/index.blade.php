@@ -11,7 +11,7 @@
 
     <div class="overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-gray-100">
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[760px] text-left text-sm">
+            <table class="w-full min-w-190 text-left text-sm">
                 <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-500">
                     <tr>
                         <th class="px-5 py-3 font-semibold">Sender</th>
@@ -28,7 +28,7 @@
                                 <p class="font-semibold text-gray-800">{{ $message->name }}</p>
                                 <p class="text-xs text-gray-400">{{ $message->email }}</p>
                             </td>
-                            <td class="px-5 py-3"><p class="max-w-[300px] truncate text-gray-600">{{ $message->subject ?: '(no subject)' }}</p></td>
+                            <td class="px-5 py-3"><p class="max-w-75 truncate text-gray-600">{{ $message->subject ?: '(no subject)' }}</p></td>
                             <td class="px-5 py-3 text-gray-500">{{ $message->created_at->format('M d, Y H:i') }}</td>
                             <td class="px-5 py-3">
                                 <span class="badge {{ $message->is_read ? 'bg-gray-100 text-gray-500' : 'bg-accent-600/10 text-accent-600' }}">{{ $message->is_read ? 'Read' : 'Unread' }}</span>

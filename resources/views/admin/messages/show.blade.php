@@ -24,7 +24,7 @@
                 </form>
                 <form method="POST" action="{{ route('admin.messages.destroy', $message) }}" onsubmit="return confirm('Delete this message?')">
                     @csrf @method('DELETE')
-                    <button type="submit" class="btn btn-outline !border-accent-200 !text-accent-600 hover:!bg-accent-600 hover:!text-white">Delete</button>
+                    <button type="submit" class="btn btn-outline border-accent-200! text-accent-600! hover:bg-accent-600! hover:text-white!">Delete</button>
                 </form>
             </div>
         </div>

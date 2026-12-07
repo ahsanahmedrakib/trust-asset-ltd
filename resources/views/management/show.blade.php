@@ -13,7 +13,7 @@
             <div data-reveal="left">
                 <div class="sticky top-32">
                     <div class="overflow-hidden rounded-xl shadow-card ring-1 ring-gray-100">
-                        <img src="{{ media_url($member->photo, 'images/team/abdul-faiz-chairman.jpeg') }}" alt="{{ $member->name }}" class="h-[440px] w-full object-cover object-top">
+                        <img src="{{ media_url($member->photo, 'images/team/abdul-faiz-chairman.jpeg') }}" alt="{{ $member->name }}" class="h-110 w-full object-cover object-top">
                     </div>
                     <div class="mt-6 rounded-xl bg-brand-50 p-6 ring-1 ring-brand-100">
                         <p class="text-xs font-semibold uppercase tracking-wider text-brand-700">Designation</p>

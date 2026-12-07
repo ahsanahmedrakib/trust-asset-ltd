@@ -12,7 +12,7 @@
 
     <div class="overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-gray-100">
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[760px] text-left text-sm">
+            <table class="w-full min-w-190 text-left text-sm">
                 <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-500">
                     <tr>
                         <th class="px-5 py-3 font-semibold">Member</th>
@@ -30,7 +30,7 @@
                                 <div class="flex items-center gap-3">
                                     <img src="{{ media_url($member->photo, 'images/team/abdul-faiz-chairman.jpeg') }}" alt="" class="h-11 w-11 rounded-full object-cover object-top">
                                     <div>
-                                        <p class="max-w-[260px] truncate font-semibold text-gray-800">{{ $member->name }}</p>
+                                        <p class="max-w-65 truncate font-semibold text-gray-800">{{ $member->name }}</p>
                                         <p class="text-xs text-gray-400">{{ $member->slug }}</p>
                                     </div>
                                 </div>

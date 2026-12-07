@@ -13,7 +13,7 @@
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         @forelse ($galleries as $gallery)
             <div class="group overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-gray-100">
-                <div class="relative aspect-[4/3] overflow-hidden bg-gray-100">
+                <div class="relative aspect-4/3 overflow-hidden bg-gray-100">
                     <img src="{{ media_url($gallery->image) }}" alt="{{ $gallery->title }}" class="h-full w-full object-cover">
                     @if ($gallery->category)
                         <span class="badge absolute left-3 top-3 bg-brand-900 text-white">{{ $gallery->category }}</span>

@@ -12,7 +12,7 @@
 
     <div class="overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-gray-100">
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[720px] text-left text-sm">
+            <table class="w-full min-w-180 text-left text-sm">
                 <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-500">
                     <tr>
                         <th class="px-5 py-3 font-semibold">Post</th>
@@ -28,8 +28,8 @@
                                 <div class="flex items-center gap-3">
                                     <img src="{{ media_url($item->image, 'images/real/handover-01.jpg') }}" alt="" class="h-11 w-16 rounded-lg object-cover">
                                     <div>
-                                        <p class="max-w-[320px] truncate font-semibold text-gray-800">{{ $item->title }}</p>
-                                        <p class="max-w-[320px] truncate text-xs text-gray-400">{{ $item->excerpt }}</p>
+                                        <p class="max-w-80 truncate font-semibold text-gray-800">{{ $item->title }}</p>
+                                        <p class="max-w-80 truncate text-xs text-gray-400">{{ $item->excerpt }}</p>
                                     </div>
                                 </div>
                             </td>

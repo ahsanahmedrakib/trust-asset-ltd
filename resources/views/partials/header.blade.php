@@ -29,7 +29,7 @@
                     </span>
                     <div>
                         <p class="text-[0.68rem] font-semibold uppercase tracking-wider text-gray-400">Address</p>
-                        <p class="max-w-[230px] text-sm font-semibold leading-snug text-brand-900">{{ setting('address_short') }}</p>
+                        <p class="max-w-57.5 text-sm font-semibold leading-snug text-brand-900">{{ setting('address_short') }}</p>
                     </div>
                 </div>
 
@@ -47,7 +47,7 @@
     </div>
 
     {{-- Navigation bar --}}
-    <div class="border-b-2 border-accent-600 bg-gradient-to-r from-brand-800 via-brand-700 to-brand-600">
+    <div class="border-b-2 border-accent-600 bg-linear-to-r from-brand-800 via-brand-700 to-brand-600">
         <div class="container-page flex items-center justify-between gap-4">
             <div class="py-2 lg:hidden">
                 <x-logo class="rounded-lg bg-white px-2 py-1 shadow-soft" />

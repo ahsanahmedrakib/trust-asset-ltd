@@ -13,7 +13,7 @@
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @forelse ($newsItems as $index => $item)
                     <article class="group flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-gray-100 card-hover" data-reveal="up" style="--reveal-delay:{{ ($index % 3) * 90 }}ms">
-                        <a href="{{ route('news.show', $item) }}" class="relative block aspect-[16/10] overflow-hidden">
+                        <a href="{{ route('news.show', $item) }}" class="relative block aspect-16/10 overflow-hidden">
                             <img src="{{ media_url($item->image, 'images/real/handover-01.jpg') }}" alt="{{ $item->title }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-110" loading="lazy">
                             <span class="absolute left-4 top-4 rounded-md bg-white/95 px-3 py-1.5 text-xs font-semibold text-brand-900 shadow">{{ optional($item->published_at)->format('M d, Y') }}</span>
                         </a>

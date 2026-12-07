@@ -13,7 +13,7 @@
         <div class="container-page grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
             <div data-reveal="left">
                 <div class="overflow-hidden rounded-xl shadow-card ring-1 ring-gray-100">
-                    <img src="{{ media_url($property->image, 'images/real/dream-garden-day.jpg') }}" alt="{{ $property->title }}" class="h-[300px] w-full object-cover sm:h-[460px]">
+                    <img src="{{ media_url($property->image, 'images/real/dream-garden-day.jpg') }}" alt="{{ $property->title }}" class="h-75 w-full object-cover sm:h-115">
                 </div>
 
                 @if (! empty($property->gallery))

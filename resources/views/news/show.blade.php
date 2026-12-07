@@ -12,7 +12,7 @@
         <div class="container-page grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
             <article data-reveal="left">
                 <div class="overflow-hidden rounded-xl shadow-card ring-1 ring-gray-100">
-                    <img src="{{ media_url($news->image, 'images/real/handover-01.jpg') }}" alt="{{ $news->title }}" class="h-[300px] w-full object-cover sm:h-[420px]">
+                    <img src="{{ media_url($news->image, 'images/real/handover-01.jpg') }}" alt="{{ $news->title }}" class="h-75 w-full object-cover sm:h-105">
                 </div>
                 <p class="mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-600">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>

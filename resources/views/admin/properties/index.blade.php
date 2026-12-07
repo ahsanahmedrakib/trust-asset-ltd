@@ -12,7 +12,7 @@
 
     <div class="overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-gray-100">
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[820px] text-left text-sm">
+            <table class="w-full min-w-205 text-left text-sm">
                 <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-500">
                     <tr>
                         <th class="px-5 py-3 font-semibold">Project</th>

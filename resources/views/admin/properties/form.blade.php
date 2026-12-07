@@ -33,7 +33,7 @@
                     @endphp
                     <div class="flex flex-wrap gap-2">
                         @forelse ($categories as $category)
-                            <label class="inline-flex cursor-pointer items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 transition hover:border-brand-300 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-900">
+                            <label class="inline-flex cursor-pointer items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 transition hover:border-brand-300 has-checked:border-brand-500 has-checked:bg-brand-50 has-checked:text-brand-900">
                                 <input type="checkbox" name="categories[]" value="{{ $category->id }}" @checked(in_array($category->id, $selectedCategories, true)) class="h-4 w-4 rounded border-gray-300 text-brand-800 focus:ring-brand-500">
                                 {{ $category->name }}
                             </label>

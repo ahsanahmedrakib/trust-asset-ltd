@@ -12,7 +12,7 @@
 
     <div class="overflow-hidden rounded-xl bg-white shadow-soft ring-1 ring-gray-100">
         <div class="overflow-x-auto">
-            <table class="w-full min-w-[720px] text-left text-sm">
+            <table class="w-full min-w-180 text-left text-sm">
                 <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-500">
                     <tr>
                         <th class="px-5 py-3 font-semibold">Customer</th>
@@ -29,7 +29,7 @@
                                 <p class="font-semibold text-gray-800">{{ $testimonial->name }}</p>
                                 <p class="text-xs text-gray-400">{{ $testimonial->company }}</p>
                             </td>
-                            <td class="px-5 py-3"><p class="max-w-[340px] truncate text-gray-600">{{ $testimonial->quote }}</p></td>
+                            <td class="px-5 py-3"><p class="max-w-85 truncate text-gray-600">{{ $testimonial->quote }}</p></td>
                             <td class="px-5 py-3 text-silver-500">{{ str_repeat('★', $testimonial->rating) }}<span class="text-gray-200">{{ str_repeat('★', 5 - $testimonial->rating) }}</span></td>
                             <td class="px-5 py-3"><span class="badge {{ $testimonial->is_published ? 'bg-leaf-600/10 text-leaf-700' : 'bg-gray-100 text-gray-500' }}">{{ $testimonial->is_published ? 'Published' : 'Hidden' }}</span></td>
                             <td class="px-5 py-3">

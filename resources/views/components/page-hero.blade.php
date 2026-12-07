@@ -2,7 +2,7 @@
 
 <section class="relative isolate overflow-hidden bg-brand-50">
     <img src="{{ media_url($image) }}" alt="" class="absolute inset-0 h-full w-full object-cover opacity-20">
-    <div class="absolute inset-0 bg-gradient-to-r from-brand-50 via-brand-50/90 to-brand-50/40"></div>
+    <div class="absolute inset-0 bg-linear-to-r from-brand-50 via-brand-50/90 to-brand-50/40"></div>
     <div class="absolute inset-0 hero-grid opacity-40"></div>
 
     <div class="container-page relative py-14 sm:py-16 lg:py-20">
